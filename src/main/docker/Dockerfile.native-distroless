@@ -1,0 +1,24 @@
+####
+# Native (no JVM) image based on a distroless base. This is the image published to Docker Hub.
+#
+# Build the native executable first (no local GraalVM needed, Docker is enough):
+#
+#   ./mvnw package -Dnative -Dquarkus.native.container-build=true
+#
+# Then build and run the image:
+#
+#   docker build -f src/main/docker/Dockerfile.native-distroless -t weatherhub2mqtt .
+#   docker run -i --rm -e WEATHERHUB_PHONE_ID=<phone id> -e MQTT_HOST=<broker> weatherhub2mqtt
+###
+FROM quay.io/quarkus/quarkus-distroless-image:2.0
+COPY target/*-runner /application
+
+EXPOSE 8080
+# Docker health check, shown by e.g. Portainer or Arcane. The image has no shell and no curl/wget,
+# so the application itself asks its health endpoint /q/health (see HealthCheckCommand).
+HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
+    CMD ["/application", "--healthcheck"]
+
+USER nonroot
+
+ENTRYPOINT ["/application", "-Dquarkus.http.host=0.0.0.0"]
