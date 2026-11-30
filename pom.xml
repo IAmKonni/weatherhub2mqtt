@@ -6,7 +6,7 @@
 
 	<groupId>rocks.konrath</groupId>
 	<artifactId>weatherhub2mqtt</artifactId>
-	<version>1.0.0-SNAPSHOT</version>
+	<version>1.0.0</version>
 	<name>weatherhub2mqtt</name>
 	<description>Publishes WeatherHub / Mobile Alerts sensors to MQTT with Home Assistant discovery</description>
 	<url>https://github.com/IAmKonni/weatherhub2mqtt</url>
