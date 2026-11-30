@@ -127,6 +127,7 @@ State of a temperature/humidity sensor:
 
 ```json
 {
+  "label": "Außen",
   "temperature": 6.5,
   "humidity": 87,
   "battery_low": "OFF",
@@ -138,6 +139,7 @@ State of a temperature/humidity sensor:
 
 | Key | Sensors | Description |
 |---|---|---|
+| `label` | all | Name of the sensor as set in the Mobile Alerts app (`null` if none) |
 | `temperature`, `humidity` | temperature (humidity) sensors | °C, % |
 | `temperature_1` … `temperature_3`, `humidity_1` … `humidity_3` | ID11 | Additional channels 1–3 |
 | `rain` | rain sensors | Rain of a recent period as shown by the portal (mm) |

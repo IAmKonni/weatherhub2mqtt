@@ -42,6 +42,7 @@ public final class SensorPayloads {
 	/** Current values of a sensor; keys match {@link #entities(Sensor)}. */
 	public static Map<String, Object> state(Sensor sensor, ZoneId zone) {
 		Map<String, Object> state = new LinkedHashMap<>();
+		state.put("label", label(sensor));
 		switch (sensor) {
 			case ThermalMultiSensor multi -> {
 				state.put("temperature", multi.getTemperature());
@@ -115,7 +116,8 @@ public final class SensorPayloads {
 
 		Map<String, Object> device = new LinkedHashMap<>();
 		device.put("ids", List.of(deviceId));
-		device.put("name", sensor.getLabel() == null || sensor.getLabel().isBlank() ? sensor.getId() : sensor.getLabel());
+		String label = label(sensor);
+		device.put("name", label == null ? sensor.getId() : label);
 		device.put("mf", MANUFACTURER);
 		device.put("mdl", model(sensor));
 		device.put("sn", sensor.getId().toUpperCase(Locale.ROOT));
@@ -176,6 +178,12 @@ public final class SensorPayloads {
 	static String type(Sensor sensor) {
 		String id = sensor.getId();
 		return id == null || id.length() < 2 ? "" : id.substring(0, 2).toUpperCase(Locale.ROOT);
+	}
+
+	/** Label of the sensor as set in the Mobile Alerts app; {@code null} if blank. */
+	static String label(Sensor sensor) {
+		String label = sensor.getLabel();
+		return label == null || label.isBlank() ? null : label.trim();
 	}
 
 	private static Entity temperature(String key, String name) {
