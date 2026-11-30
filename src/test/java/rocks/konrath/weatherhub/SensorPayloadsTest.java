@@ -54,6 +54,9 @@ class SensorPayloadsTest {
 
 		Map<String, Object> state = SensorPayloads.state(sensor, BERLIN);
 
+		assertEquals("Außen", state.get("label"));
+		assertEquals(List.of("label", "temperature", "humidity", "battery_low", "time", "last_seen", "source"),
+				List.copyOf(state.keySet()));
 		assertEquals(6.5f, state.get("temperature"));
 		assertEquals(87, state.get("humidity"));
 		assertEquals("ON", state.get("battery_low"));
@@ -161,6 +164,18 @@ class SensorPayloadsTest {
 		Map<String, Map<String, Object>> components = components(SensorPayloads.discovery(sensor, topics, "1", 1));
 		assertEquals("precipitation", components.get("weatherhub_085148db8ca0_rain").get("device_class"));
 		assertEquals("total_increasing", components.get("weatherhub_085148db8ca0_rain_total").get("state_class"));
+	}
+
+	@Test
+	void blankLabelIsNullInState() {
+		ThermalSensor sensor = thermal("0305E29CC32E", 1f, 1);
+		sensor.setLabel(" ");
+		Map<String, Object> state = SensorPayloads.state(sensor, BERLIN);
+		assertTrue(state.containsKey("label"));
+		assertNull(state.get("label"));
+
+		sensor.setLabel(null);
+		assertNull(SensorPayloads.state(sensor, BERLIN).get("label"));
 	}
 
 	@Test
