@@ -1,5 +1,5 @@
 ####
-# JVM image (Java 21).
+# JVM image (Java 25).
 #
 # Build the application first:
 #
@@ -10,7 +10,7 @@
 #   docker build -f src/main/docker/Dockerfile.jvm -t weatherhub2mqtt-jvm .
 #   docker run -i --rm -e WEATHERHUB_PHONE_ID=<phone id> -e MQTT_HOST=<broker> weatherhub2mqtt-jvm
 ###
-FROM registry.access.redhat.com/ubi9/openjdk-21-runtime:1.24
+FROM registry.access.redhat.com/ubi9/openjdk-25-runtime:1.24
 
 ENV LANGUAGE='en_US:en'
 
